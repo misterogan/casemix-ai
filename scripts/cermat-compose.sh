@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CERMAT_DIR="${CERMAT_DIR:-/srv/cermat}"
-export CERMAT_UID="${CERMAT_UID:-$(id -u oem)}" CERMAT_GID="${CERMAT_GID:-$(id -g oem)}"
+export CERMAT_UID="${CERMAT_UID:-$(id -u oem 2>/dev/null || id -u)}" CERMAT_GID="${CERMAT_GID:-$(id -g oem 2>/dev/null || id -g)}"
 if [ -z "${CERMAT_PORT:-}" ] && [ -r "$CERMAT_DIR/.env" ]; then
   CERMAT_PORT="$(sed -n 's/^CERMAT_PORT=//p' "$CERMAT_DIR/.env" | tail -n1 | tr -d "\r\"' ")"
 fi
