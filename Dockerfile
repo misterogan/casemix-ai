@@ -34,7 +34,7 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts \
  && chown -R www-data:www-data storage bootstrap/cache
 COPY docker/entrypoint.sh /usr/local/bin/casemix-entrypoint
 RUN chmod +x /usr/local/bin/casemix-entrypoint
-ENV TZ=Asia/Jakarta
+ENV TZ=Asia/Jakarta HOME=/tmp
 ENTRYPOINT ["casemix-entrypoint"]
 
 # 4. Web (nginx) dengan file statis dari image aplikasi
